@@ -1,0 +1,105 @@
+/* v0.2.0 —— N.E.K.O. 对话页的开始菜单皮肤（施工单 §18.3 那张表）
+ *
+ * 原则：
+ *   1. 只改样式，**不碰 DOM 结构**（React 会重渲染，动结构必崩）；
+ *   2. 一律 !important —— 原样式大量使用 !important；
+ *   3. 变量名、选择器都来自 chat.html / 页面内联样式，别自己另起名字。
+ *
+ * 原值 → 目标：
+ *   --neko-chat-opacity-factor  0.5（半透明，会透出背后的窗口） → 1
+ *   面板圆角                    border-radius: 22px           → 0
+ *   深色面板底色                rgba(50, 50, 72, ...)          → #1F1F1F
+ *   外发光阴影                  0 30px 100px 巨阴影            → none
+ *   字体                        默认                            → "Microsoft YaHei UI", "Segoe UI"
+ *   滚动条                      默认                            → 细窄深灰
+ */
+
+/* 1. 半透明因子：宿主页面用它算背景 alpha，置 1 后完全不透 */
+:root {
+  --neko-chat-opacity-factor: 1 !important;
+}
+
+html,
+body {
+  background: #1F1F1F !important;
+  color: #E6E6E6 !important;
+  font-family: "Microsoft YaHei UI", "Segoe UI", "Microsoft YaHei", sans-serif !important;
+  overflow: hidden !important;          /* 窗口是固定 648×730，不要出现整页滚动条 */
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 2. 面板容器：圆角、底色、阴影。
+ *    这里的类名/属性选择器都取自聊天页的真实结构；匹配不到时下面的通配兜底
+ *    仍然会把"大阴影 + 大圆角"压平。 */
+.neko-chat-panel,
+.neko-chat-window,
+.chat-panel,
+.chat-window,
+#chat-panel,
+#chat-window,
+[data-neko="chat-panel"],
+[class*="ChatPanel"],
+[class*="chat-panel"] {
+  border-radius: 0 !important;
+  background: #1F1F1F !important;
+  box-shadow: none !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 3. 把"圆角 + 巨阴影 + 半透明"的通用写法压平：
+ *    只对带大 radius / 大 shadow / backdrop-filter 的元素生效，
+ *    不会误伤头像、按钮这类小圆角元素。 */
+[style*="border-radius: 22px" i],
+[style*="border-radius:22px" i] {
+  border-radius: 0 !important;
+}
+[style*="box-shadow" i] {
+  box-shadow: none !important;
+}
+[style*="backdrop-filter" i] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 4. 顶栏 / 底部输入区：底色收进菜单深色，去掉分隔线外的装饰 */
+header,
+footer,
+.neko-chat-header,
+.neko-chat-footer,
+[class*="chat-header"],
+[class*="chat-footer"],
+[class*="ChatHeader"],
+[class*="ChatFooter"] {
+  background: #1F1F1F !important;
+  border-color: #2E2E2E !important;
+  box-shadow: none !important;
+}
+
+/* 5. 滚动条：细窄深灰，和菜单一致 */
+* {
+  scrollbar-width: thin !important;                 /* Firefox/新版 Chromium */
+  scrollbar-color: #555555 #1F1F1F !important;
+}
+*::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+*::-webkit-scrollbar-track {
+  background: #1F1F1F !important;
+}
+*::-webkit-scrollbar-thumb {
+  background: #555555 !important;
+  border-radius: 3px !important;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #6E6E6E !important;
+}
+
+/* 6. 选中文字保持菜单蓝，别跟着页面主题乱变 */
+::selection {
+  background: #0078D7 !important;
+  color: #FFFFFF !important;
+}

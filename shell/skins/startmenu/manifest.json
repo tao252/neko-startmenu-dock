@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Neko StartMenu Skin",
+  "version": "0.2.0",
+  "description": "把 N.E.K.O. 网页对话页换成 Win10 开始菜单皮肤：去半透明、去圆角、底色贴合菜单，只改样式不改 DOM。",
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/*"],
+      "css": ["skin.css"],
+      "js": ["hide-chrome.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "host_permissions": ["http://127.0.0.1/*"]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "neko",
+  "name": "猫娘计划",
+  "icon": "icon.png",
+  "url": "http://127.0.0.1:{port}/web_chat_compact",
+  "user_data": "neko",
+  "zoom": 1.0,
+  "inject_css": "skin.css",
+  "inject_js": "hide-chrome.js",
+  "permissions": { "media_stream_mic": true },
+  "hide_official_window": true,
+  "requires": "neko-client"
+}

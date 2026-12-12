@@ -1,0 +1,39 @@
+{
+  "enabled": true,
+  "mode": "docked",
+  "client_match": "N.E.K.O",
+  "gap_px": 0,
+  "menu_width_px": 648,
+  "menu_height_px": 730,
+  "menu_top_px": 310,
+  "tiles_right_px": 648,
+  "enable_detach": false,
+  "align": "top",
+  "fixed_height": 720,
+  "poll_ms": 120,
+  "detach_threshold_px": 24,
+  "hide_with_menu": true,
+  "restore_on_shutdown": true,
+  "debug_log": true,
+  "width_mode": "keep",
+  "height_mode": "fill",
+  "host": {
+    "enabled": true,
+    "exe": "C:\\Users\\pc\\AppData\\Local\\NekoDockHost\\bin\\NekoDockHost.exe",
+    "data_dir": "C:\\Users\\pc\\AppData\\Local\\NekoDockHost\\data",
+    "provider_dir": "",
+    "provider": "neko",
+    "scale": 1.0,
+    "max_restarts": 3
+  },
+  "shell": {
+    "enabled": true,
+    "browser": "auto",
+    "page": "/chat",
+    "profile_dir": "",
+    "skin_dir": "",
+    "window_size": [648, 730],
+    "restart_max": 3,
+    "hide_official_chat": true
+  }
+}

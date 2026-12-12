@@ -1,0 +1,143 @@
+/* v0.3.0 —— 开始菜单 AI 坞：宿主题皮肤（只吃宿主注入的 --dock-* 变量）
+ *
+ * 这套样式同时给两个宿主用：
+ *   1. WebView2 宿主（host/）：宿主在每次导航后注入 CSS 变量
+ *      --dock-bg / --dock-fg / --dock-divider / --dock-accent，并给 <html> 打
+ *      data-dock-theme="light|dark"；
+ *   2. Edge 兜底（shell/launcher.py）：变量没注入时用下面的 :root 默认值顶上。
+ *
+ * 原则：只改样式、不碰 DOM；一律 !important；颜色不写死，一律吃变量。
+ * 本机 Windows 默认是浅色开始菜单（AppsUseLightTheme=1），所以默认值取浅色，
+ * 深色由宿主的 data-dock-theme="dark" 覆盖——写死 #1F1F1F 会和浅色菜单割裂。
+ */
+
+:root {
+  --dock-bg: #F2F2F2;
+  --dock-fg: #1F1F1F;
+  --dock-divider: #E0E0E0;
+  --dock-accent: #0078D7;
+  --neko-chat-opacity-factor: 1;
+}
+
+html[data-dock-theme="dark"] {
+  --dock-bg: #1F1F1F;
+  --dock-fg: #E6E6E6;
+  --dock-divider: #2E2E2E;
+}
+
+:root {
+  --neko-chat-opacity-factor: 1 !important;
+}
+
+html,
+body {
+  background: var(--dock-bg) !important;
+  color: var(--dock-fg) !important;
+  font-family: "Microsoft YaHei UI", "Segoe UI", "Microsoft YaHei", sans-serif !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 面板容器：去圆角、去阴影、去半透明，底色跟宿主一致 */
+.neko-chat-panel,
+.neko-chat-window,
+.chat-panel,
+.chat-window,
+#chat-panel,
+#chat-window,
+[data-neko="chat-panel"],
+[class*="ChatPanel"],
+[class*="chat-panel"] {
+  border-radius: 0 !important;
+  background: var(--dock-bg) !important;
+  box-shadow: none !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 通用的"大圆角 + 巨阴影 + 磨砂"压平 */
+[style*="border-radius: 22px" i],
+[style*="border-radius:22px" i] {
+  border-radius: 0 !important;
+}
+[style*="box-shadow" i] {
+  box-shadow: none !important;
+}
+[style*="backdrop-filter" i] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 顶栏 / 底部输入区：底色收进宿主色，只留分隔线 */
+header,
+footer,
+.neko-chat-header,
+.neko-chat-footer,
+[class*="chat-header"],
+[class*="chat-footer"],
+[class*="ChatHeader"],
+[class*="ChatFooter"] {
+  background: var(--dock-bg) !important;
+  border-color: var(--dock-divider) !important;
+  box-shadow: none !important;
+}
+
+/* 滚动条：细窄，颜色跟着主题 */
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--dock-divider) var(--dock-bg) !important;
+}
+*::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+*::-webkit-scrollbar-track {
+  background: var(--dock-bg) !important;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--dock-divider) !important;
+  border-radius: 3px !important;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--dock-accent) !important;
+}
+
+::selection {
+  background: var(--dock-accent) !important;
+  color: #FFFFFF !important;
+}
+
+/* ---- v0.3.1 实测补丁：官方 /chat 页面在非 Electron 运行时把整个聊天容器
+   display:none!important 掉了（那是给 preload 注入的 React 覆盖层让位）。
+   浏览器宿主里没有 preload，只能把容器本身放出来，页面自带的 app-ui.js /
+   app-websocket.js 才有地方画东西。 ---- */
+#chat-container {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  background: var(--dock-bg) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  flex-direction: column !important;
+}
+
+/* ---- v0.3.2（2026-12-12）：页面左侧那列 semi-transparent 悬浮按钮
+   （live2d-floating-buttons：锁 / 设置之类）在 648 宽的面板里只露出半截，
+   看着像切条图标的"虚影"。聊天场景用不上，直接收掉。 ---- */
+.live2d-floating-buttons,
+#live2d-floating-buttons {
+  display: none !important;
+}
