@@ -1,0 +1,93 @@
+[plugin]
+id = "startmenu_dock"
+name = "开始菜单猫娘坞"
+description = "把 N.E.K.O. 的对话框面板停靠到 Windows 10 开始菜单内部、磁贴右侧，按 Win 随菜单出现，点面板后留在原位继续对话。"
+short_description = "Dock the N.E.K.O. chat panel inside the Windows 10 Start menu, right of the tiles."
+keywords = ["开始菜单", "start menu", "停靠", "磁贴", "dock", "win10", "把客户端放进开始菜单"]
+version = "0.2.0"
+type = "plugin"
+entry = "plugin.plugins.startmenu_dock:StartMenuDockPlugin"
+
+[plugin.author]
+name = "涛"
+
+[plugin.i18n]
+default_locale = "zh-CN"
+locales_dir = "i18n"
+
+[plugin.sdk]
+recommended = ">=0.1.0,<0.2.0"
+supported = ">=0.1.0,<0.3.0"
+
+[plugin.ui]
+enabled = true
+
+[[plugin.ui.panel]]
+id = "main"
+title = "开始菜单猫娘坞"
+entry = "ui/panel.tsx"
+mode = "hosted-tsx"
+context = "dashboard"
+permissions = ["state:read", "config:read", "action:call"]
+
+[[plugin.ui.guide]]
+id = "quickstart"
+title = "开始菜单猫娘坞 · 快速上手"
+entry = "docs/quickstart.tsx"
+context = "dashboard"
+permissions = ["state:read"]
+
+[plugin_runtime]
+enabled = true
+auto_start = true
+
+[plugin_state]
+backend = "file"
+persist_mode = "auto"
+
+# ---------------------------------------------------------------------------
+# 插件自定义配置。字段与 config.schema.json 一一对应，缺一不可。
+# 只放"行为参数"，不放实现细节。
+# ---------------------------------------------------------------------------
+[startmenu_dock]
+enabled = true
+mode = "docked"
+client_match = "N.E.K.O"
+gap_px = 0
+menu_width_px = 648
+menu_height_px = 730
+menu_top_px = 310
+tiles_right_px = 648
+enable_detach = false
+align = "top"
+height_mode = "match"
+fixed_height = 720
+poll_ms = 120
+detach_threshold_px = 24
+hide_with_menu = true
+restore_on_shutdown = true
+debug_log = false
+
+# v0.2.0（A 路线）：用 Edge --app 壳窗口当面板，官方对话窗全程隐藏。
+# 字段与 config.schema.json 的 startmenu_dock.properties.shell 一一对应。
+[startmenu_dock.shell]
+enabled = true
+browser = "auto"
+page = "/chat"
+profile_dir = ""
+skin_dir = ""
+window_size = [648, 730]
+restart_max = 3
+hide_official_chat = true
+
+# v0.3.0（v2 施工单）：「启用」时先拉起 WebView2 宿主（host/NekoDockHost.exe），
+# 它起不来才回退上面的 Edge 壳。字段与 config.schema.json 的 host 段一一对应。
+[startmenu_dock.host]
+enabled = true
+exe = ""
+python = ""
+runner_dir = ""
+provider_dir = ""
+provider = "neko"
+scale = 1.0
+max_restarts = 3

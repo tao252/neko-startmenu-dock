@@ -1,0 +1,413 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "plugin_runtime": {
+      "type": "object",
+      "title": "Runtime settings",
+      "description": "Plugin availability and automatic startup settings.",
+      "x-title-i18n": {
+        "zh-CN": "运行设置",
+        "en": "Runtime settings"
+      },
+      "x-description-i18n": {
+        "zh-CN": "插件的启用与自动启动设置。",
+        "en": "Plugin availability and automatic startup settings."
+      },
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Enable plugin",
+          "description": "Allow this plugin to be loaded.",
+          "x-title-i18n": { "zh-CN": "启用插件", "en": "Enable plugin" },
+          "x-description-i18n": {
+            "zh-CN": "是否允许加载此插件。",
+            "en": "Allow this plugin to be loaded."
+          }
+        },
+        "auto_start": {
+          "type": "boolean",
+          "title": "Auto start",
+          "description": "Start the dock service when the client starts.",
+          "x-title-i18n": { "zh-CN": "随客户端启动", "en": "Auto start" },
+          "x-description-i18n": {
+            "zh-CN": "客户端启动时自动开始停靠。",
+            "en": "Start the dock service when the client starts."
+          }
+        }
+      }
+    },
+    "startmenu_dock": {
+      "type": "object",
+      "title": "Dock settings",
+      "description": "How the client window attaches to the Windows 10 Start menu.",
+      "x-title-i18n": { "zh-CN": "停靠设置", "en": "Dock settings" },
+      "x-description-i18n": {
+        "zh-CN": "猫娘客户端与开始菜单的贴合方式。",
+        "en": "How the client window attaches to the Windows 10 Start menu."
+      },
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Dock enabled",
+          "default": true,
+          "x-title-i18n": { "zh-CN": "启用停靠", "en": "Dock enabled" },
+          "x-description-i18n": {
+            "zh-CN": "总开关。关闭后不会移动任何窗口。",
+            "en": "Master switch. When off, no window is moved."
+          }
+        },
+        "mode": {
+          "type": "string",
+          "title": "Mode",
+          "enum": ["docked", "detached", "hidden"],
+          "default": "docked",
+          "x-title-i18n": { "zh-CN": "模式", "en": "Mode" },
+          "x-description-i18n": {
+            "zh-CN": "docked 贴在开始菜单右侧并跟随；detached 独立窗口；hidden 收起。",
+            "en": "docked follows the Start menu, detached is a normal window, hidden collapses it."
+          }
+        },
+        "client_match": {
+          "type": "string",
+          "title": "Client window match",
+          "default": "N.E.K.O",
+          "x-title-i18n": { "zh-CN": "客户端匹配名", "en": "Client window match" },
+          "x-description-i18n": {
+            "zh-CN": "按进程可执行名匹配客户端，找不到时再当标题关键字用。",
+            "en": "Matches the client by executable name, then falls back to a title keyword."
+          }
+        },
+        "menu_width_px": {
+          "type": "integer",
+          "title": "Start menu width (px)",
+          "minimum": 300,
+          "maximum": 1920,
+          "default": 648,
+          "x-title-i18n": { "zh-CN": "开始菜单宽度（像素）", "en": "Start menu width (px)" },
+          "x-description-i18n": {
+            "zh-CN": "开始菜单窗口是满屏透明层，真实面板宽度只能按这个值算。磁贴列数变了就改这里，或点面板上的校准。",
+            "en": "The Start menu window is a full-screen transparent layer; the real panel width comes from this value. Update it when tile columns change, or use calibrate."
+          }
+        },
+        "menu_height_px": {
+          "type": "integer",
+          "title": "Start menu height (px)",
+          "minimum": 300,
+          "maximum": 1080,
+          "default": 730,
+          "x-title-i18n": { "zh-CN": "开始菜单高度（像素）", "en": "Start menu height (px)" },
+          "x-description-i18n": {
+            "zh-CN": "面板高度，默认与屏幕可用区底部对齐。",
+            "en": "Panel height; the panel's bottom aligns with the work area by default."
+          }
+        },
+        "menu_top_px": {
+          "type": "integer",
+          "title": "Start menu top (px)",
+          "minimum": 0,
+          "maximum": 1080,
+          "default": 310,
+          "x-title-i18n": { "zh-CN": "开始菜单顶部（像素）", "en": "Start menu top (px)" },
+          "x-description-i18n": {
+            "zh-CN": "面板顶边的 y 坐标，默认按截图量出的 310。",
+            "en": "Y coordinate of the panel's top edge; 310 measured from the screenshot."
+          }
+        },
+        "tiles_right_px": {
+          "type": "integer",
+          "title": "Tiles right edge (px)",
+          "minimum": 100,
+          "maximum": 1920,
+          "default": 648,
+          "x-title-i18n": { "zh-CN": "磁贴区右边界（像素）", "en": "Tiles right edge (px)" },
+          "x-description-i18n": {
+            "zh-CN": "面板左边缘贴在这个 x 上。磁贴列数变了会变，改这里或点校准。",
+            "en": "The panel's left edge aligns to this x. Changes with tile columns; edit here or use calibrate."
+          }
+        },
+        "enable_detach": {
+          "type": "boolean",
+          "title": "Allow detach",
+          "default": false,
+          "x-title-i18n": { "zh-CN": "允许拖出成独立窗口", "en": "Allow detach" },
+          "x-description-i18n": {
+            "zh-CN": "关掉时面板永远跟着菜单走，不提供拆出。",
+            "en": "When off, the panel always follows the Start menu and cannot be pulled out."
+          }
+        },
+        "gap_px": {
+          "type": "integer",
+          "title": "Gap (px)",
+          "minimum": 0,
+          "maximum": 400,
+          "default": 0,
+          "x-title-i18n": { "zh-CN": "贴边间隙（像素）", "en": "Gap (px)" },
+          "x-description-i18n": {
+            "zh-CN": "客户端与开始菜单之间的空隙，0 即严丝合缝。",
+            "en": "Space between the client and the Start menu; 0 means flush."
+          }
+        },
+        "align": {
+          "type": "string",
+          "title": "Vertical alignment",
+          "enum": ["top", "bottom", "stretch"],
+          "default": "top",
+          "x-title-i18n": { "zh-CN": "纵向对齐", "en": "Vertical alignment" },
+          "x-description-i18n": {
+            "zh-CN": "top 顶对齐，bottom 底对齐，stretch 上下居中。",
+            "en": "top, bottom, or vertically centered (stretch)."
+          }
+        },
+        "height_mode": {
+          "type": "string",
+          "title": "Height mode",
+          "enum": ["match", "fixed"],
+          "default": "match",
+          "x-title-i18n": { "zh-CN": "高度方式", "en": "Height mode" },
+          "x-description-i18n": {
+            "zh-CN": "match 与开始菜单等高，fixed 使用固定高度。",
+            "en": "match follows the Start menu height, fixed uses a constant height."
+          }
+        },
+        "fixed_height": {
+          "type": "integer",
+          "title": "Fixed height",
+          "minimum": 200,
+          "maximum": 2000,
+          "default": 720,
+          "x-title-i18n": { "zh-CN": "固定高度（像素）", "en": "Fixed height" },
+          "x-description-i18n": {
+            "zh-CN": "height_mode=fixed 时生效。",
+            "en": "Used when height_mode is fixed."
+          }
+        },
+        "poll_ms": {
+          "type": "integer",
+          "title": "Poll interval (ms)",
+          "minimum": 40,
+          "maximum": 1000,
+          "default": 120,
+          "x-title-i18n": { "zh-CN": "轮询间隔（毫秒）", "en": "Poll interval (ms)" },
+          "x-description-i18n": {
+            "zh-CN": "越大越省 CPU，越小跟手越快；建议 100-200。",
+            "en": "Higher saves CPU, lower feels more responsive; 100-200 is recommended."
+          }
+        },
+        "detach_threshold_px": {
+          "type": "integer",
+          "title": "Snap threshold (px)",
+          "minimum": 0,
+          "maximum": 200,
+          "default": 24,
+          "x-title-i18n": { "zh-CN": "吸附阈值（像素）", "en": "Snap threshold (px)" },
+          "x-description-i18n": {
+            "zh-CN": "窗口拖到距目标位置多少像素内自动合并。",
+            "en": "Re-attach when the window is dragged within this distance of the dock position."
+          }
+        },
+        "hide_with_menu": {
+          "type": "boolean",
+          "title": "Hide with Start menu",
+          "default": true,
+          "x-title-i18n": { "zh-CN": "随开始菜单收起", "en": "Hide with Start menu" },
+          "x-description-i18n": {
+            "zh-CN": "开始菜单关闭时一起隐藏，看起来才像一体的。",
+            "en": "Hide the client when the Start menu closes, so they read as one panel."
+          }
+        },
+        "restore_on_shutdown": {
+          "type": "boolean",
+          "title": "Restore position on exit",
+          "default": true,
+          "x-title-i18n": { "zh-CN": "退出时还原位置", "en": "Restore position on exit" },
+          "x-description-i18n": {
+            "zh-CN": "插件或客户端关闭时把窗口放回接管前的位置。",
+            "en": "Put the window back where it was before docking, when the plugin or client exits."
+          }
+        },
+        "debug_log": {
+          "type": "boolean",
+          "title": "Debug logging",
+          "default": false,
+          "x-title-i18n": { "zh-CN": "调试日志", "en": "Debug logging" },
+          "x-description-i18n": {
+            "zh-CN": "记录每次窗口状态变化，排查用；平时关掉。",
+            "en": "Log every state change for troubleshooting; keep off normally."
+          }
+        },
+        "shell": {
+          "type": "object",
+          "title": "Edge shell window",
+          "description": "Start a local Edge app window that loads the chat page and dock it instead of moving the client panel.",
+          "x-title-i18n": { "zh-CN": "Edge 壳窗口", "en": "Edge shell window" },
+          "x-description-i18n": {
+            "zh-CN": "用本机 Edge 的 --app 窗口加载对话页并停靠，官方对话窗全程隐藏；关掉后回到旧的面板停靠方式。",
+            "en": "Load the chat page in a local Edge --app window and dock that; the official chat window stays hidden. Turn off to go back to docking the client panel."
+          },
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Enable shell window",
+              "default": true,
+              "x-title-i18n": { "zh-CN": "启用壳窗口", "en": "Enable shell window" },
+              "x-description-i18n": {
+                "zh-CN": "开：Edge 窗口当面板、官方面板隐藏；关：沿用原来的客户端面板停靠。",
+                "en": "On: dock an Edge window and hide the official panel. Off: dock the client panel as before."
+              }
+            },
+            "browser": {
+              "type": "string",
+              "title": "Browser",
+              "enum": ["auto", "msedge", "chrome"],
+              "default": "auto",
+              "x-title-i18n": { "zh-CN": "浏览器", "en": "Browser" },
+              "x-description-i18n": {
+                "zh-CN": "auto 先找 Edge，找不到再用 Chrome。",
+                "en": "auto prefers Edge, then Chrome."
+              }
+            },
+            "page": {
+              "type": "string",
+              "title": "Page path",
+              "default": "/chat",
+              "x-title-i18n": { "zh-CN": "页面路径", "en": "Page path" },
+              "x-description-i18n": {
+                "zh-CN": "对话页路径，默认 /chat；端口从客户端端口配置里读。",
+                "en": "Chat page path, default /chat; the port is read from the client port config."
+              }
+            },
+            "profile_dir": {
+              "type": "string",
+              "title": "Profile directory",
+              "default": "",
+              "x-title-i18n": { "zh-CN": "浏览器配置目录", "en": "Profile directory" },
+              "x-description-i18n": {
+                "zh-CN": "留空用 %LOCALAPPDATA%\\NekoDockShell\\profile；必须是纯 ASCII 路径。",
+                "en": "Empty means %LOCALAPPDATA%\\NekoDockShell\\profile; must be an ASCII path."
+              }
+            },
+            "skin_dir": {
+              "type": "string",
+              "title": "Skin directory",
+              "default": "",
+              "x-title-i18n": { "zh-CN": "皮肤目录", "en": "Skin directory" },
+              "x-description-i18n": {
+                "zh-CN": "留空用插件自带的 shell/skins/startmenu；含中文的路径会自动拷到 ASCII 目录。",
+                "en": "Empty uses the bundled shell/skins/startmenu; non-ASCII paths are copied to an ASCII folder."
+              }
+            },
+            "window_size": {
+              "type": "array",
+              "title": "Window size",
+              "items": { "type": "integer", "minimum": 200, "maximum": 1920 },
+              "minItems": 2,
+              "maxItems": 2,
+              "default": [648, 730],
+              "x-title-i18n": { "zh-CN": "窗口尺寸", "en": "Window size" },
+              "x-description-i18n": {
+                "zh-CN": "壳窗口初始尺寸，默认 648×730（与开始菜单同宽同高）。",
+                "en": "Initial shell window size; 648x730 matches the Start menu."
+              }
+            },
+            "restart_max": {
+              "type": "integer",
+              "title": "Max restarts",
+              "minimum": 0,
+              "maximum": 10,
+              "default": 3,
+              "x-title-i18n": { "zh-CN": "最大重启次数", "en": "Max restarts" },
+              "x-description-i18n": {
+                "zh-CN": "壳进程死掉或窗口起不来时最多重试几次，用完就退回官方对话窗。",
+                "en": "How many times to restart the shell before falling back to the official chat window."
+              }
+            },
+            "hide_official_chat": {
+              "type": "boolean",
+              "title": "Hide official chat window",
+              "default": true,
+              "x-title-i18n": { "zh-CN": "隐藏官方对话窗", "en": "Hide official chat window" },
+              "x-description-i18n": {
+                "zh-CN": "壳窗口工作时把客户端自带的对话窗藏起来（每 2 秒最多一次）。",
+                "en": "Hide the client's own chat window while the shell is up (at most once every 2s)."
+              }
+            }
+          }
+        },
+        "host": {
+          "type": "object",
+          "title": "WebView2 host",
+          "description": "Start the WebView2 host process (host/NekoDockHost.exe) and dock its window.",
+          "x-title-i18n": { "zh-CN": "WebView2 宿主", "en": "WebView2 host" },
+          "x-description-i18n": {
+            "zh-CN": "用自建无边框宿主内嵌 WebView2 当面板（可放多个 AI）；起不来时自动回退 Edge 壳。",
+            "en": "Dock a borderless WebView2 host window (multi-AI); falls back to the Edge shell if it fails."
+          },
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "title": "Enable host",
+              "default": true,
+              "x-title-i18n": { "zh-CN": "启用宿主", "en": "Enable host" },
+              "x-description-i18n": { "zh-CN": "关掉就直接走 Edge 壳。", "en": "Off means use the Edge shell directly." }
+            },
+            "exe": {
+              "type": "string",
+              "title": "Host executable",
+              "default": "",
+              "x-title-i18n": { "zh-CN": "宿主可执行文件", "en": "Host executable" },
+              "x-description-i18n": { "zh-CN": "留空用 <安装目录>/dist/NekoDockHost.exe。", "en": "Empty means <install>/dist/NekoDockHost.exe." }
+            },
+            "python": {
+              "type": "string",
+              "title": "Python executable",
+              "default": "",
+              "x-title-i18n": { "zh-CN": "Python 可执行文件", "en": "Python executable" },
+              "x-description-i18n": { "zh-CN": "独立坞 runner 使用的 python.exe；留空自动查找。", "en": "python.exe for the standalone runner; empty means auto-detect." }
+            },
+            "runner_dir": {
+              "type": "string",
+              "title": "Runner directory",
+              "default": "",
+              "x-title-i18n": { "zh-CN": "Runner 目录", "en": "Runner directory" },
+              "x-description-i18n": { "zh-CN": "独立坞 runner 目录；留空用 %LOCALAPPDATA%\\NekoDockHost\\runner。", "en": "Standalone runner directory; empty means %LOCALAPPDATA%\\NekoDockHost\\runner." }
+            },
+            "provider_dir": {
+              "type": "string",
+              "title": "Provider directory",
+              "default": "",
+              "x-title-i18n": { "zh-CN": "Provider 目录", "en": "Provider directory" },
+              "x-description-i18n": { "zh-CN": "留空用 <安装目录>/standalone/providers。", "en": "Empty means <install>/standalone/providers." }
+            },
+            "provider": {
+              "type": "string",
+              "title": "Default provider",
+              "default": "neko",
+              "x-title-i18n": { "zh-CN": "默认 provider", "en": "Default provider" },
+              "x-description-i18n": { "zh-CN": "启动时先显示哪个 AI（neko / doubao / deepseek …）。", "en": "Which AI to show first (neko / doubao / deepseek ...)." }
+            },
+            "scale": {
+              "type": "number",
+              "title": "UI scale",
+              "minimum": 0.5,
+              "maximum": 3,
+              "default": 1.0,
+              "x-title-i18n": { "zh-CN": "界面缩放", "en": "UI scale" },
+              "x-description-i18n": { "zh-CN": "高 DPI 时用来放大图标条。", "en": "Scales the icon bar on high-DPI screens." }
+            },
+            "max_restarts": {
+              "type": "integer",
+              "title": "Max restarts",
+              "minimum": 0,
+              "maximum": 10,
+              "default": 3,
+              "x-title-i18n": { "zh-CN": "最大重启次数", "en": "Max restarts" },
+              "x-description-i18n": { "zh-CN": "宿主崩了最多重拉几次，用完回退 Edge。", "en": "How many times to restart the host before falling back to Edge." }
+            }
+          }
+        }
+      },
+      "required": ["enabled", "mode"]
+    }
+  }
+}
