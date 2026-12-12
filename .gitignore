@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# 运行时数据与日志
+*.log
+*.jsonl
+modload.log
+dist_test/
+run/
+providers_off/
+.dsh-acl-report/
+
+# 编译中间产物（dist/ 里的成品要保留，不忽略）
+host/**/bin/
+host/**/obj/
+*.user
+.vs/
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
